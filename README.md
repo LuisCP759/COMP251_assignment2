@@ -9,7 +9,7 @@ The goal is to make it easier to review suspicious activity, identify who is wor
 
 The database has **five tables**. **INCIDENT_ALERT** is the associative entity that resolves the many-to-many relationship between incidents and alerts. PK means primary key, FK means foreign key, and AI means auto increment. Every field is NOT NULL unless its Nullable column says Yes.
 
-#### **ANALYST**
+#### **ANALYST***
 
 Stores the security analysts who investigate incidents.
 
