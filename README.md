@@ -292,10 +292,6 @@ INSERT INTO DEVICE (device_id, hostname, ip_address, operating_system, device_st
 ![S08 successful Workbench execution output](data%20images/setup_tables_and_inserts.png)
 
 ##### S09: Insert eight alerts
-
-
-##### S09: Insert eight alerts
-
 ```sql
 -- S09 - Insert eight alerts
 INSERT INTO ALERT (alert_id, device_id, alert_type, severity, description, detected_at, alert_status) VALUES
@@ -357,7 +353,7 @@ SELECT * FROM ANALYST ORDER BY analyst_id;
 ```
 
 
-![Q01 actual MySQL Workbench result grid](data%20images\Q01.png)
+![Q01 actual MySQL Workbench result grid](data%20images/Q01.png)
 
 ##### Q02: ANALYST: find day-shift analysts
 
