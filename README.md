@@ -135,7 +135,7 @@ In the diagram, filled column diamonds indicate NOT NULL, hollow diamonds indica
 
 All setup commands and Q01-Q17 were executed successfully in MySQL Workbench against the local MySQL 8.0.46 server on port 3307. The screenshots below show the actual execution output and result grids. Setup screenshots show several successful commands together and are repeated beneath their corresponding SQL commands.
 
-The complete executable script is [assignment2.sql](C:\Users\wiina\git\COMP251_assignment2\assignment2.sql). Run its setup once on MySQL 8.0.16 or newer. It creates a new schema named cybersecurity_incident_management. To repeat queries after setup, run Q01–Q17 only. The setup does not drop or overwrite an existing schema.
+The complete executable script is [assignment2.sql](assignment2.sql). Run its setup once on MySQL 8.0.16 or newer. It creates a new schema named cybersecurity_incident_management. To repeat queries after setup, run Q01–Q17 only. The setup does not drop or overwrite an existing schema.
 
 The sample data includes **5 analysts, 6 devices, 8 alerts, 6 incidents, and 10 links**. It includes an unassigned analyst, a device without alerts, an alert without an incident, and a manually opened incident without alerts. Alert 8 supports three incidents, demonstrating the many-to-many relationship.
 
