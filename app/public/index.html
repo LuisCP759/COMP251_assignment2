@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentinel SOC</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./seed.js"></script>
+  <script defer src="./local.js"></script>
+  <script defer src="./dashboard.js"></script>
+</head>
+<body data-mode="local">
+  <header><div class="shell brand"><span class="mark" aria-hidden="true">S</span> Sentinel SOC <span id="mode"></span></div></header>
+  <main class="shell">
+    <div class="intro"><div><h1>Incident management</h1><p>Review alerts, assign investigations, and track incident status.</p></div>
+      <button id="new-incident" disabled>New incident</button></div>
+    <p id="message" role="status">Loading records...</p>
+    <div class="metrics" id="metrics" hidden></div>
+    <nav aria-label="Record views" id="views" hidden>
+      <button aria-pressed="true" data-view="incidents">Incidents</button>
+      <button aria-pressed="false" data-view="alerts">Alerts</button>
+      <button aria-pressed="false" data-view="devices">Devices</button>
+      <button aria-pressed="false" data-view="analysts">Analysts</button>
+    </nav>
+    <section id="records" aria-labelledby="heading" hidden>
+      <div class="section-heading"><h2 id="heading">Incidents</h2>
+        <label for="search">Search records <input id="search" type="search"></label></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="heading"><table><thead></thead><tbody></tbody></table></div>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="incident-form">
+      <h2 id="editor-title"></h2>
+      <div id="fields"></div>
+      <p id="form-message" role="status"></p>
+      <div class="actions"><button type="button" class="secondary" id="cancel">Cancel</button><button id="save" type="submit">Save</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
+

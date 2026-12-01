@@ -545,3 +545,27 @@ ORDER BY alert_count DESC, i.incident_id;
 
 ![Q17 actual MySQL Workbench result grid](data%20images/Q17.png)
 
+
+### Sentinel SOC web application
+
+[Open Sentinel SOC](index.html) after downloading or cloning this repository. Open the root `index.html` in your browser. The dashboard loads the fictional records from `assignment2.sql` without Node.js, MySQL, or internet access. Demo changes are stored in the current browser when browser storage is available.
+
+To share a website URL, enable GitHub Pages in the repository under **Settings > Pages**. Choose **Deploy from a branch**, select the branch containing the app and **/ (root)**, and save. Share the GitHub Pages URL once it is available.
+
+#### Optional MySQL setup
+
+The [`app/`](app/) directory contains Sentinel SOC, a local web dashboard for the assignment database. It shows incidents, alerts, devices, and analysts. You can create an incident, change its status, and link existing alerts. Changes are saved to MySQL and may change the results of Q01 through Q17. Use a separate copy of the schema for the demo if you need to preserve the original query results.
+
+1. Install Node.js 22 or later and MySQL 8.0.16 or later. In MySQL Workbench, run `assignment2.sql` once if the assignment database has not been created.
+2. From the repository root, open PowerShell and run the following commands.
+
+   ```powershell
+   cd app
+   Copy-Item .env.example .env
+   npm install
+   ```
+
+3. Edit `app/.env` with the MySQL host, port, schema name, username, and password. Use a MySQL account with read access to the five assignment tables, insert and update access to `INCIDENT`, and insert access to `INCIDENT_ALERT`.
+4. Run `npm start` from `app/` and open <http://127.0.0.1:3000>. If you changed `PORT`, use that port instead.
+
+Run `npm test` from `app/` to check the HTTP API with a database stub.
