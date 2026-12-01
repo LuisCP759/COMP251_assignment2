@@ -1,61 +1,3 @@
-# Assignment 2 - Database Design Process from start to finish using MySQL Workbench
-This assignment will meet the following objectives:
-
-The database will simulate how a Security Operations Center (SOC) manages security alerts, assigns analysts, investigates incidents, and tracks incident response.
-Entity	Purpose
-ANALYST	Manages cybersecurity analysts
-DEVICE	Tracks monitored endpoints and servers
-ALERT	Records detected security threats
-INCIDENT	Tracks security investigations
-INCIDENT_ALERT	Connects alerts to incidents (associative entity)
-
-We'll build each deliverable around the same business rules so that your README, MySQL Workbench diagram, and SQL queries are consistent.
-
-
-## Requirements
-### Deliverable 1 - Introducing Problem Domain and Business Rules that Identify Relationships ( 10 Points)
-For this deliverable, you will propose a problem domain and generate business rules that address the problem domain. The business rules you identify will consist of relationships, constraints, and data you will need to collect. Within the readme file for this repository, you will identify each of the entities along with a brief description describing the purpose of the entity and the data the entity will collect, You will also need to identify the relationships between entities and any assumptions or questions someone would have after reading the business description. You will ultimately decide the answer on behalf of the problem domain when you list your assumptions.
-When creating the problem domain and ER Diagram, make sure your database contains a **minimum of 4 tables but no more than 9** with at least **one table serving as an associative entity**.
-
-**Deliverable 1 should be documented within the README.md file of your issued repository - Consider drafting in a Word or Google document first and then translating into Markdown language.**
-
-### Deliverable 2 - Creation of MySQL Workbench ER diagram (10 Points)
-Using the documentation from Deliverable 1, you will use the business rules to create an ER Diagram within MySQL Workbench. When accomplishing this deliverable, make sure to adhere to the following items below.
-1. Make sure all of the relationships are properly structured using bi-directional statements 
-2. Make sure column names are marked as null vs. not null.
-3. Make sure entities that are considered weak properly cascade when a record from the strong entity is deleted.
-
-
-### Deliverable 3 - Database querying (10 Points)
-For this Deliverable, you will insert data and query your database. You will need to demonstrate your ability to query from each table in your database. Create a file called **assignment2.sql** and add the following queries into the file.  You will need to take a screenshot of the rendered output for each command and place a screenshot of your output beneath each of the queries you identify.  Make sure to place a SQL comment above each command identifying the query.  Whether you create the database schema using the database modeling tool in MySQL workbench or by some other means, you will need to provide the commands used to create the database and related tables.  the images of your repository can be uploaded to the repository and referenced in your README.md file by using this Markdown syntax ```![alt text](URL_TO IMAGE_IN_REPOSITORY)```   In order to make changes to the data, you may need to change the SQL Editor settings.  You can do this by navigating to EDIT -> SQL Editor -> and unchecking Safe Updates.  It is advised to restart MySQL Workbench after changing this setting.
-
-#### Listed below is a list of requirements for this deliverable
-1. Each table should consist of 5 or more records.  Make sure to include the insert queries in your assignment2.sql file
-2. Three different SELECT statements that query each table in your database.  
-3. Demonstrate your ability to perform a JOIN statement
- 
-
-## Submission Guidelines
-
-For this assignment, you will submit 2 items to the repository that has been assigned to you.  The two items that you will need to submit are listed below: 
-1. The README.MD file that includes screenshots of the result grid window for each SQL query
-   1. Include the image beneath each query.
-   2. The **assignment2.sql** file.  The assignment2.sql file should be 
-      uploaded to your repository
-
-Once you have completed both items above, you will need to submit the link to your repository for assignment 2 prior to the due date and time listed.  Make sure you receive an email confirmation notifying you that the assignment has been submitted.
-
-### Rubric
-| Criteria           | Description                             | Points |
-| -------------------| --------------------------------------- | ------ |
-| `**PLO Component**: Organize data in ways to emphasize relationships` <br> Deliverable 1 - Introducing Problem Domain and Business Rules that identify Relationships    | Brief description of problem domain/database prompt.  What database are you creating and what purpose will it server (4pts) <br> Documentation of Business Rules that include: Entity description with possible attributes, Relationship amongst entities, anwsered assumptions that address the cardinality, and questions someone would have after reading the problem domain. (6pt)  |   10   |
-| `**PLO Component**: Elicit Information from a database that allows data to be visualized` <br> Deliverable 2 - Creating MySQL Workbench ER diagram | All Entities identified in deliverable 1 are visually represented in Workbench ER diagram. * A minimum of 4 entities with at least 1 being an associative entity. (6pts) <br> Relationship strength is indicated by solid or dotted line (2pt) <br> Each column name indicates null vs not null (2pts)   |   10   |
-| `**PLO Component**: Elicit Information from a database that allows data to be mined` <br> Deliverable 3 - Database Querying     |  Each table has 5 or more records (2pt)  <br> Three distinct queries for each table using the ```SELECT``` statement  (4pts) <br> Demonstration to perform a JOIN statement (2pts) <br> README.md file provides the SQL command and screenshot of output of each query.  (1pt)   |  10  |
-|           |        |**Total Points:   30**   |
-
-
-
-# My work 
 
 ### Deliverable 1: Problem domain
 
@@ -351,6 +293,9 @@ INSERT INTO DEVICE (device_id, hostname, ip_address, operating_system, device_st
 
 ##### S09: Insert eight alerts
 
+
+##### S09: Insert eight alerts
+
 ```sql
 -- S09 - Insert eight alerts
 INSERT INTO ALERT (alert_id, device_id, alert_type, severity, description, detected_at, alert_status) VALUES
@@ -411,9 +356,8 @@ Queries Q01–Q15 provide three different SELECT statements for each table. Q16 
 SELECT * FROM ANALYST ORDER BY analyst_id;
 ```
 
-**Verified result:** 5 rows. See [Verified_Query_Results.md](Verified_Query_Results.md).
 
-![Q01 actual MySQL Workbench result grid](data%20images/Q01.png)
+![Q01 actual MySQL Workbench result grid](data%20images\Q01.png)
 
 ##### Q02: ANALYST: find day-shift analysts
 
@@ -424,8 +368,6 @@ FROM ANALYST
 WHERE shift = 'Day'
 ORDER BY last_name, first_name;
 ```
-
-**Verified result:** 2 rows. See [Verified_Query_Results.md](Verified_Query_Results.md).
 
 ![Q02 actual MySQL Workbench result grid](data%20images/Q02.png)
 
@@ -439,8 +381,6 @@ GROUP BY shift
 ORDER BY analyst_count DESC, shift;
 ```
 
-**Verified result:** 3 rows. See [Verified_Query_Results.md](Verified_Query_Results.md).
-
 ![Q03 actual MySQL Workbench result grid](data%20images/Q03.png)
 
 ##### Q04: DEVICE: list all devices
@@ -449,8 +389,6 @@ ORDER BY analyst_count DESC, shift;
 -- Q04 - DEVICE: list all devices
 SELECT * FROM DEVICE ORDER BY device_id;
 ```
-
-**Verified result:** 6 rows. See [Verified_Query_Results.md](Verified_Query_Results.md).
 
 ![Q04 actual MySQL Workbench result grid](data%20images/Q04.png)
 
@@ -464,8 +402,6 @@ WHERE device_status = 'Active' AND operating_system LIKE 'Windows%'
 ORDER BY hostname;
 ```
 
-**Verified result:** 4 rows. See [Verified_Query_Results.md](Verified_Query_Results.md).
-
 ![Q05 actual MySQL Workbench result grid](data%20images/Q05.png)
 
 ##### Q06: DEVICE: count devices by status
@@ -478,8 +414,6 @@ GROUP BY device_status
 ORDER BY device_status;
 ```
 
-**Verified result:** 2 rows. See [Verified_Query_Results.md](Verified_Query_Results.md).
-
 ![Q06 actual MySQL Workbench result grid](data%20images/Q06.png)
 
 ##### Q07: ALERT: list all alerts
@@ -488,8 +422,6 @@ ORDER BY device_status;
 -- Q07 - ALERT: list all alerts
 SELECT * FROM ALERT ORDER BY alert_id;
 ```
-
-**Verified result:** 8 rows. See [Verified_Query_Results.md](Verified_Query_Results.md).
 
 ![Q07 actual MySQL Workbench result grid](data%20images/Q07.png)
 
@@ -503,7 +435,6 @@ WHERE severity IN ('High', 'Critical') AND alert_status = 'New'
 ORDER BY detected_at;
 ```
 
-**Verified result:** 1 rows. See [Verified_Query_Results.md](Verified_Query_Results.md).
 
 ![Q08 actual MySQL Workbench result grid](data%20images/Q08.png)
 
@@ -517,8 +448,6 @@ GROUP BY severity
 ORDER BY alert_count DESC, severity;
 ```
 
-**Verified result:** 4 rows. See [Verified_Query_Results.md](Verified_Query_Results.md).
-
 ![Q09 actual MySQL Workbench result grid](data%20images/Q09.png)
 
 ##### Q10: INCIDENT: list all incidents
@@ -527,8 +456,6 @@ ORDER BY alert_count DESC, severity;
 -- Q10 - INCIDENT: list all incidents
 SELECT * FROM INCIDENT ORDER BY incident_id;
 ```
-
-**Verified result:** 6 rows. See [Verified_Query_Results.md](Verified_Query_Results.md).
 
 ![Q10 actual MySQL Workbench result grid](data%20images/Q10.png)
 
@@ -542,7 +469,6 @@ WHERE incident_status IN ('Open', 'Investigating')
 ORDER BY opened_at;
 ```
 
-**Verified result:** 4 rows. See [Verified_Query_Results.md](Verified_Query_Results.md).
 
 ![Q11 actual MySQL Workbench result grid](data%20images/Q11.png)
 
@@ -556,8 +482,6 @@ GROUP BY incident_status
 ORDER BY incident_count DESC, incident_status;
 ```
 
-**Verified result:** 4 rows. See [Verified_Query_Results.md](Verified_Query_Results.md).
-
 ![Q12 actual MySQL Workbench result grid](data%20images/Q12.png)
 
 ##### Q13: INCIDENT_ALERT: list all links
@@ -566,8 +490,6 @@ ORDER BY incident_count DESC, incident_status;
 -- Q13 - INCIDENT_ALERT: list all links
 SELECT * FROM INCIDENT_ALERT ORDER BY incident_id, alert_id;
 ```
-
-**Verified result:** 10 rows. See [Verified_Query_Results.md](Verified_Query_Results.md).
 
 ![Q13 actual MySQL Workbench result grid](data%20images/Q13.png)
 
@@ -581,8 +503,6 @@ WHERE incident_id = 4
 ORDER BY linked_at;
 ```
 
-**Verified result:** 3 rows. See [Verified_Query_Results.md](Verified_Query_Results.md).
-
 ![Q14 actual MySQL Workbench result grid](data%20images/Q14.png)
 
 ##### Q15: INCIDENT_ALERT: count linked incidents per alert
@@ -594,8 +514,6 @@ FROM INCIDENT_ALERT
 GROUP BY alert_id
 ORDER BY linked_incident_count DESC, alert_id;
 ```
-
-**Verified result:** 7 rows. See [Verified_Query_Results.md](Verified_Query_Results.md).
 
 ![Q15 actual MySQL Workbench result grid](data%20images/Q15.png)
 
@@ -614,7 +532,6 @@ JOIN DEVICE AS d ON al.device_id = d.device_id
 ORDER BY i.incident_id, al.alert_id;
 ```
 
-**Verified result:** 10 rows. See [Verified_Query_Results.md](Verified_Query_Results.md).
 
 ![Q16 actual MySQL Workbench result grid](data%20images/Q16.png)
 
@@ -630,15 +547,5 @@ HAVING COUNT(ia.alert_id) >= 2
 ORDER BY alert_count DESC, i.incident_id;
 ```
 
-**Verified result:** 3 rows. See [Verified_Query_Results.md](Verified_Query_Results.md).
-
 ![Q17 actual MySQL Workbench result grid](data%20images/Q17.png)
 
-### Submission files
-
-- README.md, with SQL commands and their actual Workbench screenshots.
-- assignment2.sql, containing database creation, table creation, inserts, and all queries.
-- Cybersecurity_Incident_Management.mwb and data images/ER_Diagram.png for the Workbench model evidence.
-- The complete data images folder so relative screenshot links render in the repository.
-
-Submit the assigned repository URL through the course submission page and verify the submission confirmation.
